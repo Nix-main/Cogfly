@@ -1,5 +1,6 @@
 package dev.ambershadow.cogfly.util;
 
+import dev.ambershadow.cogfly.Cogfly;
 import dev.ambershadow.cogfly.util.swing.FrameManager;
 
 import javax.swing.*;
@@ -12,6 +13,13 @@ public class SaveSelection {
             return null;
         } else if (saveLocations.length == 1) {
             return saveLocations[0];
+        }
+
+        // If there is a possible choice, use the set save ID when possible
+        for (Path saveLocation : saveLocations) {
+            if (saveLocation.getFileName().toString().equals(Cogfly.settings.saveFolderName)) {
+                return saveLocation;
+            }
         }
 
         return showChooseDialog(saveLocations);
