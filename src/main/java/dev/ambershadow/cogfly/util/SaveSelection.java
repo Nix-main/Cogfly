@@ -32,7 +32,11 @@ public class SaveSelection {
         JLabel questionLabel = new JLabel("You have multiple sets of save files. Which one do you want to open?");
         questionLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
+        JCheckBox rememberBox = new JCheckBox("Remember my choice");
+        rememberBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+
         prompt.add(questionLabel);
+        prompt.add(rememberBox);
 
         Path chosenPath = (Path) JOptionPane.showInputDialog(
             FrameManager.getOrCreate().frame,
@@ -43,6 +47,12 @@ public class SaveSelection {
             saveLocations,
             saveLocations[0]
         );
+
+        if (rememberBox.isSelected() && chosenPath != null) {
+            String saveFolderName = chosenPath.getFileName().toString();
+            Cogfly.settings.saveFolderName = saveFolderName;
+            Cogfly.settings.save();
+        }
 
         return chosenPath;
     }
