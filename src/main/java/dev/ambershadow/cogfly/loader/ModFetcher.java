@@ -77,12 +77,12 @@ public class ModFetcher {
                             String website = get(object, "website_url");
                             String name = get(object, "name");
                             String description = get(object, "description");
-                            String verion = get(object, "version_number");
+                            String version = get(object, "version_number");
                             List<String> dependencies = new ArrayList<>();
                             JsonArray deps = object.has("dependencies") ? object.get("dependencies").getAsJsonArray() : null;
                             if (deps != null)
                                 deps.forEach(dep -> {
-                                    if (dep.getAsString().contains("BepInEx-BepInExPack") || dep.getAsString().trim().isEmpty())
+                                    if (dep.getAsString().contains("BepInExPack") || dep.getAsString().trim().isEmpty())
                                         return;
                                     dependencies.add(dep.getAsString());
                                 });
@@ -90,17 +90,7 @@ public class ModFetcher {
                             for (ModData mod : Cogfly.mods.values()) {
                                 if (installedMods.contains(mod))
                                     continue;
-                                int matches = 0;
-                                matches += check(author, mod.getAuthor());
-                                matches += check(description, mod.getDescription());
-                                if (mod.getWebsiteUrl() != null)
-                                    matches += check(website, mod.getWebsiteUrl().toString());
-                                matches += check(name, mod.getName());
-                                matches += check(verion, mod.getVersionNumber());
-                                boolean de = new HashSet<>(dependencies).equals(new HashSet<>(mod.getDependencies()));
-                                if (de && !mod.getDependencies().isEmpty())
-                                    matches++;
-                                if (matches >= 3) {
+                                if (author.equals(mod.getAuthor()) && name.equals(mod.getName())) {
                                     var installedVersion = get(object, "version_number");
                                     if (installedVersion.isEmpty()) {
                                         installedVersion = mod.getVersionNumber();
@@ -114,7 +104,7 @@ public class ModFetcher {
                                     continue files;
                                 }
                             }
-                            installedMods.add(new ModData(name + " (manual)", author, dependencies, verion, description, website));
+                            installedMods.add(new ModData(name + " (manual)", author, dependencies, version, description, website));
                         }
                     }
                 } else {
@@ -138,10 +128,6 @@ public class ModFetcher {
             throw new RuntimeException(e);
         }
         return installedMods;
-    }
-
-    private static int check(Object val, Object md) {
-        return val.equals(md) ? 1 : 0;
     }
     private static String get(JsonObject obj, String key) {
         return obj.has(key) ? obj.get(key).getAsString() : "";

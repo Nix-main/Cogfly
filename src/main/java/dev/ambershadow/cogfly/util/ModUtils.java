@@ -57,11 +57,7 @@ public class ModUtils {
         ModPanelElement.redraw(profile);
     }
     public static CompletableFuture<Void> downloadLatestMod(ModData mod, Profile profile, boolean deps) {
-        return downloadMod(ModData.getMod(mod), profile, deps);
-    }
-
-    public static CompletableFuture<Void> downloadMod(ModData mod, Profile profile, boolean deps) {
-        return downloadMod(mod, profile, deps, true);
+        return downloadMod(ModData.getMod(mod), profile, deps, mod.isEnabled(profile) || !mod.isInstalled(profile));
     }
     public static boolean isDownloading(Profile profile) {
         return activeDownloads.containsKey(profile);
@@ -186,7 +182,8 @@ public class ModUtils {
                         ModData m = getModFromDependency(dep);
                         if (m != null) {
                             if (!m.isInstalled(profile) || (deps && m.isOutdated(profile))) // install new dependencies when updating a mod
-                                downloadMod(m, profile, true);
+                                downloadMod(m, profile, true, m.isEnabled(profile) || !m.isInstalled(profile));
+                            // newly installed dependencies do get enabled but ones installed and not enabled do not ^
                         }
                     }
                     downloadModZipStream(is, fn, profile, connection.getContentLengthLong());
