@@ -11,7 +11,7 @@ public class CreditsPageElement extends JPanel  {
         JScrollPane pane = new JScrollPane(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         JLabel[] label = new JLabel[]{
                 new JLabel("Primary Development - Nix"),
-                new JLabel("Other contributors - FabBeyond, jakobhellerman, elijw, Hien Ngo"),
+                new JLabel("Other contributors - FabBeyond, jakobhellerman, elijw, Hien Ngo, abus-sh"),
                 new JLabel("Main page icon/art - JngoCreates"),
                 new JLabel("Pictures of Reese the cat - Slaurent")
         };
