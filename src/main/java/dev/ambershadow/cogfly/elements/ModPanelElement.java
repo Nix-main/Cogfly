@@ -179,6 +179,8 @@ public class ModPanelElement extends JPanel {
         }
         buttonsPanel.removeAll();
         for (ModData mod : installed) {
+            if (mod.getAi() && !Cogfly.settings.showAiMods)
+                continue;
             Mod entry = this.mods.get(mod);
             if (entry == null) {
                 entry = new Mod();
@@ -199,7 +201,7 @@ public class ModPanelElement extends JPanel {
                 } else {
                     String name = mod.getName().replace("_", " ");
                     name = Cogfly.settings.modNameSpaces ? name.replaceAll("(?<=[a-z])(?=[A-Z])", " ") : name;
-                    toggleButton = new JToggleButton("▼ " + name);
+                    toggleButton = new JToggleButton("▼ " + name + (mod.getAi() ? " (AI) " : " "));
                 }
                 toggleButton.setHorizontalAlignment(SwingConstants.LEFT);
                 toggleButton.setAlignmentX(Component.LEFT_ALIGNMENT);

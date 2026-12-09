@@ -116,11 +116,17 @@ public class ModData {
     private int totalDownloads;
     private final URI packageUrl;
     private final URI websiteUrl;
+    private boolean ai = false;
     private byte[] iconBytes;
     private ImageIcon cachedIcon;
+
     private ModData(JsonObject parentObject, JsonObject version) {
         rawObj = parentObject;
         name = parentObject.get("name").getAsString();
+        for (JsonElement cat : parentObject.get("categories").getAsJsonArray()) {
+            if (cat.getAsString().equalsIgnoreCase("ai generated"))
+                ai = true;
+        }
         author = parentObject.get("owner").getAsString();
         fullName = parentObject.get("full_name").getAsString();
         dependencies = new ArrayList<>();
@@ -332,6 +338,10 @@ public class ModData {
 
     public String getManualFileName() {
         return name + (enabled ? "" : ".old");
+    }
+
+    public boolean getAi() {
+        return ai;
     }
 
 

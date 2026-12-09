@@ -291,21 +291,30 @@ public class ProfileManager {
             }
         });
 
-        try {
-            for (String key : configData.keySet()) {
+        for (String key : configData.keySet()) {
+            try {
                 Files.copy(new ByteArrayInputStream(configData.get(key)), profile.getBepInExPath().resolve(key),
                         StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(null, "Failed to install config: " + key);
             }
-            if (!manualData.isEmpty())
-                Files.createDirectories(profile.getPath().resolve("manual"));
-            for (String key : manualData.keySet()) {
-                Files.write(profile.getPath().resolve(key), manualData.get(key), StandardOpenOption.CREATE_NEW);
-                ModUtils.downloadManualMod(profile.getPath().resolve(key), profile, false);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
         }
-        outdated.accept(profile, outdatedMods.toArray(ModData[]::new));
+            if (!manualData.isEmpty())
+                try {
+                    Files.createDirectories(profile.getPath().resolve("manual"));
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            for (String key : manualData.keySet()) {
+                try {
+                    Files.write(profile.getPath().resolve(key), manualData.get(key), StandardOpenOption.CREATE_NEW);
+                    ModUtils.downloadManualMod(profile.getPath().resolve(key), profile, false);
+                }
+                catch (IOException e) {
+                    JOptionPane.showMessageDialog(null, "Failed to install manual data: " + key);
+                }
+            }
+            outdated.accept(profile, outdatedMods.toArray(ModData[]::new));
     }
 
     public static void toFile(Profile profile, Path path) {

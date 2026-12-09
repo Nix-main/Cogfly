@@ -1,5 +1,7 @@
 package dev.ambershadow.cogfly;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.ambershadow.cogfly.asset.Assets;
@@ -72,6 +74,7 @@ public class Cogfly {
     private static String windowsSha256;
     private static String macSha256;
     public static Path tempDir;
+    public static List<String> supporters = new ArrayList<>();
     private static HashMap<String, List<String>> failedDownloads = new HashMap<>();
     
     public static @SuppressWarnings("unused") void main(String[] args) throws IOException {
@@ -202,6 +205,21 @@ public class Cogfly {
             });
             GameUtils.afterLoad();
         });
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            HttpRequest request = HttpRequest.newBuilder()
+                    .GET()
+                    .uri(URI.create("https://ambershadow.dev/cogfly/supporters.json"))
+                    .build();
+            try {
+                HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+                JsonArray message = JsonParser.parseString(response.body()).getAsJsonArray();
+                for (JsonElement element : message) {
+                    supporters.add(element.getAsString());
+                }
+            } catch (IOException | InterruptedException ignored) {
+                Cogfly.logger.error("Failed to fetch supporter list.");
+            }
+        }
         UIManager.put("TextComponent.arc", 5);
         logger.info("Showing UI");
         FrameManager.getOrCreate().frame.setVisible(true);

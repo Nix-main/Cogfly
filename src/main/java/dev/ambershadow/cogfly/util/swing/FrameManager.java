@@ -2,6 +2,7 @@ package dev.ambershadow.cogfly.util.swing;
 
 import dev.ambershadow.cogfly.Cogfly;
 import dev.ambershadow.cogfly.asset.Assets;
+import dev.ambershadow.cogfly.elements.CreditsPageElement;
 import dev.ambershadow.cogfly.elements.InfoPageElement;
 import dev.ambershadow.cogfly.elements.SettingsDialog;
 import dev.ambershadow.cogfly.elements.profiles.ProfileCardElement;
@@ -84,9 +85,8 @@ public class FrameManager {
         return currentPageButton;
     }
     public void setPage(CogflyPage page, SelectedPageButtonElement button) {
-        if (page.equals(CogflyPage.SETTINGS)) {
-            JDialog dialog = new SettingsDialog(frame, "Settings", true);
-            dialog.setVisible(true);
+        if (page == CogflyPage.SETTINGS) {
+            new SettingsDialog(frame, "Settings", true).setVisible(true);
         } else {
             Color unhoveredColor = UIManager.getColor("Button.background");
             CardLayout layout = (CardLayout) pagePanel.getLayout();
@@ -105,7 +105,8 @@ public class FrameManager {
     public enum CogflyPage {
         INFO("ⓘ Info", new InfoPageElement()),
         PROFILES("▶ Profiles", new ProfilesScreenElement()),
-        SETTINGS("⚙ Settings", (_) -> {})
+        CREDITS("☉ Credits", new CreditsPageElement()),
+        SETTINGS("⚙ Settings", (_) -> {}),
         ;
 
         private final String pageString;
@@ -115,7 +116,6 @@ public class FrameManager {
             this.page = page;
             page.setName(string);
         }
-
         CogflyPage(String string, Consumer<JPanel> action) {
             this.pageString = string;
             this.page = new JPanel();
