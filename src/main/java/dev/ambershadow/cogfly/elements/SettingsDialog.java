@@ -43,6 +43,7 @@ public class SettingsDialog extends JDialog {
         holder.add(new UseRelativeTimeElement(this));
         holder.add(new PerProfileGamePathsElement(this));
         holder.add(new InstalledModsOnTopElement(this));
+        holder.add(new ShowAiModsElement(this));
         holder.add(new LaunchWithSteamElement(this));
         holder.add(new AllowLaunchArgsElement(this));
         holder.add(new DefaultSaveFolderElement(this));

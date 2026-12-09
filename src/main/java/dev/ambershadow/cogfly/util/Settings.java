@@ -69,6 +69,7 @@ public class Settings {
     }
 
 
+    public boolean showAiMods = false;
     public String theme = FlatNordIJTheme.class.getName();
     public String gamePath = findDefaultPath();
     public String profileSavePath = Cogfly.roamingDataPath.resolve("profiles").toString();
