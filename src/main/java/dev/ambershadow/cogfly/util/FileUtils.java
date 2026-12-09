@@ -283,10 +283,11 @@ public class FileUtils {
             throw new RuntimeException(e);
         }
     }
+
     public static void openSavePath() {
         if (Files.isDirectory(GameUtils.getSavePath())) {
             try (Stream<Path> stream = Files.list(GameUtils.getSavePath())) {
-                stream.findFirst().ifPresent(FileUtils::openPath);
+                stream.filter(p -> p.getFileName().toString().matches("\\d+") && Files.isDirectory(p)).findFirst().ifPresent(FileUtils::openPath);
             } catch (IOException ignored) {}
         }
     }
