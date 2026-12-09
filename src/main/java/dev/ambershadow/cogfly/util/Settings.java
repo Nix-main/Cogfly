@@ -87,6 +87,7 @@ public class Settings {
     public int profileButtonSize = 15;
     public int modFontSize = 12;
     public String lastLaunchedVersion = Cogfly.version;
+    public String saveFolderName = "";
 
     private Settings() {}
     private transient Path dataFile;

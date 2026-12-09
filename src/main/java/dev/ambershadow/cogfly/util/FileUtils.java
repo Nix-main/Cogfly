@@ -287,7 +287,17 @@ public class FileUtils {
     public static void openSavePath() {
         if (Files.isDirectory(GameUtils.getSavePath())) {
             try (Stream<Path> stream = Files.list(GameUtils.getSavePath())) {
-                stream.filter(p -> p.getFileName().toString().matches("\\d+") && Files.isDirectory(p)).findFirst().ifPresent(FileUtils::openPath);
+                Path[] saveLocations = stream
+                    .filter(path -> path.getFileName().toString().matches("^(default)|(\\d+)$"))
+                    .toArray(Path[]::new);
+
+                Path savePath = (Path) SaveSelection.chooseSave(saveLocations);
+                if (savePath == null) {
+                    return;
+                }
+
+                FileUtils.openPath(savePath);
+
             } catch (IOException ignored) {}
         }
     }
