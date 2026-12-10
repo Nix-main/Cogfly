@@ -9,7 +9,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ ubuntu-latest, windows-latest, macos-latest ]
+        os: [ ubuntu-latest, windows-latest, macos-latest-xlarge ]
 
     steps:
       - name: Checkout code
@@ -20,20 +20,14 @@ jobs:
         with:
           distribution: liberica
           java-version: 22
-          architecture: x64
 
       - name: Make Gradle wrapper executable
-        if: runner.os != 'Windows'
         run: chmod +x ./gradlew
 
       - name: Build project
         shell: bash
         run: |
-          if [ "${{ runner.os }}" == "Windows" ]; then
-            ./gradlew.bat --console verbose -S clean shadowJar
-          else
-            ./gradlew --console verbose -S clean shadowJar
-          fi
+          ./gradlew --console verbose -S clean shadowJar
 
       - name: Get version
         shell: bash
