@@ -140,6 +140,7 @@ public class Cogfly {
                     try (InputStream stream = URL.of(URI.create("https://github.com/AppImageCommunity/AppImageUpdate/releases/latest/download/appimageupdatetool-x86_64.AppImage"), null).openStream()) {
                         Files.copy(stream, updater, StandardCopyOption.REPLACE_EXISTING);
                     }
+                    catch (UnknownHostException ignored) {}
                     setExecutable(updater);
                 }
             }
