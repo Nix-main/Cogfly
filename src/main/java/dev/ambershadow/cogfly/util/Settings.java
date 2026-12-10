@@ -90,6 +90,7 @@ public class Settings {
     public String saveFolderName = "";
     public String lastProfileGamePath = "";
     public String lastProfilePath = "";
+    public boolean seenAiSettingPrompt = false;
     private Settings() {}
     private transient Path dataFile;
     public JsonObject getData() {

@@ -542,6 +542,13 @@ public class Cogfly {
             );
         }
         failedDownloads = null;
+
+        if (!settings.seenAiSettingPrompt) {
+            settings.seenAiSettingPrompt = true;
+            settings.save();
+            JOptionPane.showMessageDialog(FrameManager.getOrCreate().frame,
+                    "A new setting has been added! Ai-generated mods will be hidden by default. If you can't find a mod, try turning on \"Show Ai-Generated Mods\" in Settings.");
+        }
     }
 
     private static void addPathPanel(String text, String text2, boolean ia, Supplier<String> def, Consumer<JButton> set, BiConsumer<JButton, JButton> a, JDialog prompt) {
