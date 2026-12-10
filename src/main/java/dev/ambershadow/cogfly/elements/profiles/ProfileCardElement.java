@@ -306,7 +306,7 @@ public class ProfileCardElement extends JPanel {
         add(south, BorderLayout.SOUTH);
     }
 
-    void updateColors() {
+    private void updateColors() {
         setBackground(normal.get());
         south.setBackground(normal.get());
         buttonPanel.setBackground(normal.get());
