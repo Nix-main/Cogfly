@@ -113,16 +113,29 @@ public class InfoPageElement extends JPanel implements ReloadablePage {
         launchVanilla.setMaximumSize(max);
         launchVanilla.addActionListener(_ -> GameUtils.launchGameAsync(false, "", Cogfly.settings.gamePath, false));
 
+        JButton launchLastProfile = new JButton("Launch Last Profile");
+        launchLastProfile.setHorizontalAlignment(SwingConstants.LEFT);
+        launchLastProfile.setPreferredSize(dim);
+        launchLastProfile.setMaximumSize(max);
+        launchLastProfile.addActionListener(_ -> {
+            if (Cogfly.settings.lastProfilePath.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "You haven't ever launched a profile!");
+                return;
+            }
+            GameUtils.launchGameAsync(true, Cogfly.settings.lastProfilePath, Cogfly.settings.lastProfileGamePath, false);
+        });
+
         JPanel buttons = new JPanel();
         buttons.setLayout(new BoxLayout(buttons, BoxLayout.X_AXIS));
 
         buttons.add(savesButton);
         buttons.add(Box.createHorizontalGlue());
-        buttons.add(Box.createHorizontalStrut(20));
         buttons.add(launchVanilla);
-        buttons.add(Box.createHorizontalStrut(20));
+        buttons.add(Box.createHorizontalGlue());
+        buttons.add(launchLastProfile);
         buttons.add(Box.createHorizontalGlue());
         buttons.add(logsButton);
+
 
         buttons.setBorder(
                 BorderFactory.createEmptyBorder(0, 300, 0, 300)

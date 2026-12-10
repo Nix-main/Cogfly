@@ -203,6 +203,9 @@ public class GameUtils {
             if (launch != JOptionPane.YES_OPTION)
                 return;
         }
+        Cogfly.settings.lastProfilePath = profile.getBepInExPath().toString();
+        Cogfly.settings.lastProfileGamePath = profile.getGamePath();
+        Cogfly.settings.save();
         launchGameAsync(true, profile.getBepInExPath().toString(), profile.getGamePath(), shortcut);
     }
 

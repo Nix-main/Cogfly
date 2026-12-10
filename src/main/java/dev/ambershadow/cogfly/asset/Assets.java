@@ -9,7 +9,7 @@ public class Assets {
 
     public static final CogflyAsset icon = getAsset("icon.png");
     public static final CogflyAsset openSaves = getAsset("openSaves.png");
-    public static final CogflyAsset centralIcon = getAsset("cogfly_art.png");
+    public static final CogflyAsset centralIcon = getAsset("cogfly_art_santa.png");
     public static final CogflyAsset reese1 = getAsset("reese1.jpg");
     public static final CogflyAsset reese2 = getAsset("reese2.jpg");
     private static final CogflyAsset discord = getAsset("Discord-Symbol-White.svg");

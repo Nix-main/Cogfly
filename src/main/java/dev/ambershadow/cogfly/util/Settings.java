@@ -88,7 +88,8 @@ public class Settings {
     public int modFontSize = 12;
     public String lastLaunchedVersion = Cogfly.version;
     public String saveFolderName = "";
-
+    public String lastProfileGamePath = "";
+    public String lastProfilePath = "";
     private Settings() {}
     private transient Path dataFile;
     public JsonObject getData() {
