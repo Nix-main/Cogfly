@@ -1,8 +1,6 @@
 package dev.ambershadow.cogfly.util;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.google.gson.*;
 import dev.ambershadow.cogfly.Cogfly;
 import dev.ambershadow.cogfly.elements.ModPanelElement;
 import dev.ambershadow.cogfly.loader.ModData;
@@ -165,6 +163,7 @@ public class ModUtils {
 
     public static CompletableFuture<Void> downloadMod(ModData mod, Profile profile, boolean deps, boolean enabled) {
         checkSilksong();
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
         CompletableFuture<Void> download = Cogfly.runAsync(() -> {
             String fn = mod.getFullName();
             if (!getDownloads(profile).add(fn))
@@ -196,6 +195,16 @@ public class ModUtils {
                     activeDownloads.remove(profile);
                 if (totalDownloads.containsKey(profile) && totalDownloads.get(profile).get() == 0)
                     totalDownloads.remove(profile);
+                Path manifest = profile.getPluginsPath().resolve(mod.getFullName()).resolve("manifest.json");
+                try {
+                   String content = Files.readString(manifest);
+                   JsonObject obj = JsonParser.parseString(content).getAsJsonObject();
+                   if (!obj.has("FullName"))
+                       obj.addProperty("FullName", mod.getFullName());
+                   if (!obj.has("namespace"))
+                       obj.addProperty("namespace", mod.getAuthor());
+                   Files.writeString(manifest, gson.toJson(obj));
+                } catch (IOException ignored){}
             }
             mod.setEnabled(profile, enabled);
             SwingUtilities.invokeLater(() -> {
