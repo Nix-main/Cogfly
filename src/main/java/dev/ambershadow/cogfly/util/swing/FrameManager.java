@@ -105,7 +105,14 @@ public class FrameManager {
     public enum CogflyPage {
         INFO("ⓘ Info", new InfoPageElement()),
         PROFILES("▶ Profiles", new ProfilesScreenElement()),
-        CREDITS("☉ Credits", new CreditsPageElement()),
+        CREDITS("☉ Credits", page -> {
+            JScrollPane pane = new JScrollPane(
+                    new CreditsPageElement(),
+                    ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+                    ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED
+            );
+            page.add(pane);
+        }),
         SETTINGS("⚙ Settings", (_) -> {}),
         ;
 

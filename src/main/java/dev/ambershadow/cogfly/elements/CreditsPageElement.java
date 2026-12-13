@@ -8,7 +8,6 @@ import java.awt.*;
 public class CreditsPageElement extends JPanel  {
     public CreditsPageElement() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        JScrollPane pane = new JScrollPane(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         JLabel[] label = new JLabel[]{
                 new JLabel("Primary Development - Nix"),
                 new JLabel("Other contributors - FabBeyond, jakobhellerman, elijw, Hien Ngo, abus-sh"),
@@ -34,6 +33,5 @@ public class CreditsPageElement extends JPanel  {
             s.setAlignmentX(CENTER_ALIGNMENT);
             add(s);
         }
-        pane.setViewportView(this);
     }
 }
