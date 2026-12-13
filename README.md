@@ -85,8 +85,12 @@ Nix herself very likely did anything not listed here.
       - Fix game startup on macOS when arch or sh are shadowed
       - Improved error showcasing
       - Fix profile creation crash when no icon is selected
+      - Fixed "Copy to Clipboard" text on error dialogs
     - [elijw](https://github.com/elijw)
       - Fixing [#35](https://github.com/Nix-main/Cogfly/issues/35)
       - Fixed an issue where profiles could be created before BepInEx was available
       - Cleaned up some swing UI behavior
+    - [abus-sh](https://github.com/abus-sh)
+      - Fixed [#55](https://github.com/Nix-main/Cogfly/issues/55)
+      - Fixed [#18](https://github.com/Nix-main/Cogfly/issues/18)
 </details>
