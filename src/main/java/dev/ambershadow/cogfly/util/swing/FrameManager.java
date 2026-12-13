@@ -2,7 +2,6 @@ package dev.ambershadow.cogfly.util.swing;
 
 import dev.ambershadow.cogfly.Cogfly;
 import dev.ambershadow.cogfly.asset.Assets;
-import dev.ambershadow.cogfly.elements.CreditsPageElement;
 import dev.ambershadow.cogfly.elements.InfoPageElement;
 import dev.ambershadow.cogfly.elements.SettingsDialog;
 import dev.ambershadow.cogfly.elements.profiles.ProfileCardElement;
@@ -105,14 +104,7 @@ public class FrameManager {
     public enum CogflyPage {
         INFO("ⓘ Info", new InfoPageElement()),
         PROFILES("▶ Profiles", new ProfilesScreenElement()),
-        CREDITS("☉ Credits", page -> {
-            JScrollPane pane = new JScrollPane(
-                    new CreditsPageElement(),
-                    ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
-                    ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED
-            );
-            page.add(pane);
-        }),
+
         SETTINGS("⚙ Settings", (_) -> {}),
         ;
 
