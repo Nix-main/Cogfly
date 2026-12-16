@@ -40,9 +40,13 @@ public class Settings {
             throw new RuntimeException(e);
         }
         if (!content.isEmpty()) {
-            JsonElement element = JsonParser.parseString(content);
-            if (element != null)
-                return element.getAsJsonObject();
+            try {
+                JsonElement element = JsonParser.parseString(content);
+                if (element != null)
+                    return element.getAsJsonObject();
+            } catch (JsonSyntaxException ex) {
+                return null;
+            }
         }
         return null;
     }
