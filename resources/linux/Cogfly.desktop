@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Cogfly
 Exec=/opt/cogfly/bin/Cogfly %u
-Icon=icon
+Icon=cogfly
 Type=Application
 Categories=Utility;
 MimeType=x-scheme-handler/cogfly;

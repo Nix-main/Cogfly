@@ -117,11 +117,13 @@ jobs:
             /^%post$/ {
             print
             print "install -Dm644 /opt/cogfly/lib/app/repo/cogfly.repo /etc/yum.repos.d/cogfly.repo"
+            print "install -Dm644 /opt/cogfly/lib/Cogfly.png /usr/share/icons/hicolor/128x128/apps/cogfly.png"
             next
           }
             /^%preun/ {
             print
             print "rm -f /etc/yum.repos.d/cogfly.repo"
+            print "rm -f /usr/share/icons/hicolor/128x128/apps/cogfly.png"
             next
           }
             { print }
