@@ -36,6 +36,7 @@ public class ProfilesScreenElement extends JPanel implements ReloadablePage {
         FrameManager.getOrCreate().getCurrentPage().reload();
     };
     private static boolean refreshQueued = false;
+
     public static synchronized void queueRefresh() {
         refreshQueued = true;
     }
@@ -76,8 +77,10 @@ public class ProfilesScreenElement extends JPanel implements ReloadablePage {
         prompt.setLocationRelativeTo(FrameManager.getOrCreate().frame);
         prompt.setVisible(true);
     }
+
     private final JPanel parentPanel;
     private final JScrollPane pane;
+
     public ProfilesScreenElement() {
         JPanel upperPanel = new JPanel();
         upperPanel.setPreferredSize(new Dimension(getWidth(), 30));
@@ -170,7 +173,8 @@ public class ProfilesScreenElement extends JPanel implements ReloadablePage {
 
 
         JButton createProfile = new JButton("Create Profile");
-        createProfile.addActionListener(_ -> createProfilePrompt(defaultCallback, () -> {}));
+        createProfile.addActionListener(_ -> createProfilePrompt(defaultCallback, () -> {
+        }));
 
         JButton createShortcut = new JButton("Create Shortcut");
         createShortcut.addActionListener(_ -> {
@@ -180,15 +184,16 @@ public class ProfilesScreenElement extends JPanel implements ReloadablePage {
             List<Profile> profiles = new ArrayList<>(ProfileManager.profiles);
             JComboBox<String> profileComboBox = new JComboBox<>();
             profiles.forEach(profile -> profileComboBox.addItem(profile.getName() + " (" + profile.getPath() + ")"));
-            String def = switch(Cogfly.getOs()) {
+            String def = switch (Cogfly.getOs()) {
                 case WINDOWS -> FileSystemView.getFileSystemView().getHomeDirectory().getAbsolutePath();
                 case MAC -> Paths.get(System.getProperty("user.home"), "Desktop").toAbsolutePath().toString();
-                case LINUX -> Paths.get(System.getProperty("user.home"), ".local/share/applications").toAbsolutePath().toString();
+                case LINUX ->
+                        Paths.get(System.getProperty("user.home"), ".local/share/applications").toAbsolutePath().toString();
                 case OTHER -> "";
             };
             JButton path = new JButton(def);
             path.addActionListener(_ -> FileUtils.pickFolder((folder) ->
-                path.setText(folder.toAbsolutePath().toString())));
+                    path.setText(folder.toAbsolutePath().toString())));
             JButton create = new JButton("Create");
             create.addActionListener(_ -> {
                 dialog.dispose();
@@ -199,22 +204,22 @@ public class ProfilesScreenElement extends JPanel implements ReloadablePage {
                         case WINDOWS -> {
                             String cmd =
                                     String.format("$s=(New-Object -COM WScript.Shell).CreateShortcut('%s');" +
-                                            "$s.TargetPath='explorer.exe';" +
-                                            "$s.Arguments='cogfly://launch/%s';" +
-                                            "$s.IconLocation='%s,0';" +
-                                            "$s.Save()",
+                                                    "$s.TargetPath='explorer.exe';" +
+                                                    "$s.Arguments='cogfly://launch/%s';" +
+                                                    "$s.IconLocation='%s,0';" +
+                                                    "$s.Save()",
                                             loc.resolve(profile.getName() + ".lnk").toAbsolutePath(),
                                             profile.getName(),
                                             Cogfly.localDataPath.resolve("icon.ico").toAbsolutePath());
 
-                                new ProcessBuilder(
-                                        "powershell.exe",
-                                        "-Command",
-                                        cmd
-                                ).start();
+                            new ProcessBuilder(
+                                    "powershell.exe",
+                                    "-Command",
+                                    cmd
+                            ).start();
                         }
                         case LINUX -> {
-                            try(InputStream entry = Cogfly.getResource("/Profile.desktop").openStream()) {
+                            try (InputStream entry = Cogfly.getResource("/Profile.desktop").openStream()) {
                                 String desktop = new String(
                                         entry.readAllBytes(),
                                         StandardCharsets.UTF_8
@@ -294,9 +299,9 @@ public class ProfilesScreenElement extends JPanel implements ReloadablePage {
         parentPanel.removeAll();
         for (int i = 1; i <= totalProfiles; i++) {
             Icon icon = ProfilesScreenElement.icon;
-            if (profiles.get(i-1).getIcon() != null)
-                icon = profiles.get(i-1).getIcon();
-            rowPanel.add(new ProfileCardElement(profiles.get(i-1), icon));
+            if (profiles.get(i - 1).getIcon() != null)
+                icon = profiles.get(i - 1).getIcon();
+            rowPanel.add(new ProfileCardElement(profiles.get(i - 1), icon));
 
             if (i % maxPerRow == 0) {
                 parentPanel.add(rowPanel);
@@ -327,65 +332,64 @@ public class ProfilesScreenElement extends JPanel implements ReloadablePage {
     }
 
     public record NameDocumentListener(JTextField nameField, JButton finish) implements DocumentListener {
+        @Override
+        public void insertUpdate(DocumentEvent e) {
+            updateValidity();
+        }
 
         @Override
-            public void insertUpdate(DocumentEvent e) {
-                updateValidity();
-            }
+        public void removeUpdate(DocumentEvent e) {
+            updateValidity();
+        }
 
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                updateValidity();
-            }
+        @Override
+        public void changedUpdate(DocumentEvent e) {
+        }
 
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-            }
+        private void updateValidity() {
+            boolean valid = nameField.getText().matches("\\w+");
+            finish.setEnabled(valid);
+            nameField.setToolTipText("Profile names can only contain letters, numbers, and underscores.");
+            forceTooltip(valid);
+            if (!valid)
+                return;
+            boolean exists = Files.exists(Paths.get(Cogfly.settings.profileSavePath).resolve(nameField.getText()));
+            finish.setEnabled(!exists);
+            nameField.setToolTipText("A profile with this name already exists in the profile save folder.");
+            forceTooltip(exists);
+        }
 
-            private void updateValidity() {
-                boolean valid = nameField.getText().matches("\\w+");
-                finish.setEnabled(valid);
-                nameField.setToolTipText("Profile names can only contain letters, numbers, and underscores.");
-                forceTooltip(valid);
-                if (!valid)
-                    return;
-                boolean exists = Files.exists(Paths.get(Cogfly.settings.profileSavePath).resolve(nameField.getText()));
-                finish.setEnabled(!exists);
-                nameField.setToolTipText("A profile with this name already exists in the profile save folder.");
-                forceTooltip(exists);
-            }
+        private void forceTooltip(boolean show) {
+            if (show) {
+                ToolTipManager toolTipManager = ToolTipManager.sharedInstance();
+                toolTipManager.setInitialDelay(0);
+                MouseEvent phantomEvent = new MouseEvent(
+                        nameField,
+                        MouseEvent.MOUSE_MOVED,
+                        System.currentTimeMillis(),
+                        0,
+                        nameField.getWidth() / 2,
+                        nameField.getHeight() / 2,
+                        0,
+                        false
+                );
+                toolTipManager.mouseMoved(phantomEvent);
+            } else {
+                ToolTipManager ttm = ToolTipManager.sharedInstance();
 
-            private void forceTooltip(boolean show) {
-                if (show) {
-                    ToolTipManager toolTipManager = ToolTipManager.sharedInstance();
-                    toolTipManager.setInitialDelay(0);
-                    MouseEvent phantomEvent = new MouseEvent(
-                            nameField,
-                            MouseEvent.MOUSE_MOVED,
-                            System.currentTimeMillis(),
-                            0,
-                            nameField.getWidth() / 2,
-                            nameField.getHeight() / 2,
-                            0,
-                            false
-                    );
-                    toolTipManager.mouseMoved(phantomEvent);
-                } else {
-                    ToolTipManager ttm = ToolTipManager.sharedInstance();
+                MouseEvent exitEvent = new MouseEvent(
+                        nameField,
+                        MouseEvent.MOUSE_EXITED,
+                        System.currentTimeMillis(),
+                        0,
+                        -1,
+                        -1,
+                        0,
+                        false
+                );
 
-                    MouseEvent exitEvent = new MouseEvent(
-                            nameField,
-                            MouseEvent.MOUSE_EXITED,
-                            System.currentTimeMillis(),
-                            0,
-                            -1,
-                            -1,
-                            0,
-                            false
-                    );
-
-                    ttm.mouseExited(exitEvent);
-                }
+                ttm.mouseExited(exitEvent);
             }
         }
+    }
 }

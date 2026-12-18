@@ -136,12 +136,6 @@ public class ModPanelElement extends JPanel {
                 filterButtons();
             }
         });
-
-        searchField.setSize(getSize());
-        buttonsPanel.setSize(getSize());
-        scrollPane.setSize(getSize());
-
-
         Window window = SwingUtilities.getWindowAncestor(FrameManager.getOrCreate().frame);
         if (window != null) {
             window.addComponentListener(new ComponentAdapter() {

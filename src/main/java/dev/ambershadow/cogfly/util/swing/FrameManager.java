@@ -2,6 +2,7 @@ package dev.ambershadow.cogfly.util.swing;
 
 import dev.ambershadow.cogfly.Cogfly;
 import dev.ambershadow.cogfly.asset.Assets;
+import dev.ambershadow.cogfly.elements.CreditsPageElement;
 import dev.ambershadow.cogfly.elements.InfoPageElement;
 import dev.ambershadow.cogfly.elements.SettingsDialog;
 import dev.ambershadow.cogfly.elements.profiles.ProfileCardElement;
@@ -12,12 +13,20 @@ import javax.swing.*;
 import javax.swing.border.Border;
 import javax.swing.border.MatteBorder;
 import java.awt.*;
+import java.lang.reflect.InvocationTargetException;
 import java.util.function.Consumer;
 
 public class FrameManager {
 
     public static FrameManager getOrCreate() {
-        return instance != null ? instance : new FrameManager();
+        if (instance != null) return instance;
+        if (SwingUtilities.isEventDispatchThread()) return new FrameManager();
+        try {
+            SwingUtilities.invokeAndWait(() -> instance = new FrameManager());
+        } catch (InterruptedException | InvocationTargetException e) {
+            throw new RuntimeException(e);
+        }
+        return instance;
     }
     private static FrameManager instance;
     public final JFrame frame;
@@ -104,7 +113,14 @@ public class FrameManager {
     public enum CogflyPage {
         INFO("ⓘ Info", new InfoPageElement()),
         PROFILES("▶ Profiles", new ProfilesScreenElement()),
-
+        CREDITS("☉ Credits", page -> {
+            JScrollPane pane = new JScrollPane(
+                    new CreditsPageElement(),
+                    ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,
+                    ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED
+            );
+            page.add(pane);
+        }),
         SETTINGS("⚙ Settings", (_) -> {}),
         ;
 

@@ -151,8 +151,10 @@ public class ModUtils {
             }
         }).whenComplete((_, _) -> {
             profile.refreshMods();
-            ModPanelElement.redraw(profile);
-            ModPanelElement.setProgressBar(profile);
+            SwingUtilities.invokeLater(() -> {
+                ModPanelElement.redraw(profile);
+                ModPanelElement.setProgressBar(profile);
+            });
             if (activeDownloads.containsKey(profile) && activeDownloads.get(profile).get() == 0)
                 activeDownloads.remove(profile);
             if (totalDownloads.containsKey(profile) && totalDownloads.get(profile).get() == 0)
@@ -208,7 +210,7 @@ public class ModUtils {
             }
             mod.setEnabled(profile, enabled);
             SwingUtilities.invokeLater(() -> {
-                SwingUtilities.invokeLater(() -> ModPanelElement.setProgressBar(profile));
+                ModPanelElement.setProgressBar(profile);
                 profile.addMod(mod);
                 ModPanelElement.redraw(profile);
             });
