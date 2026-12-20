@@ -25,6 +25,7 @@ case "$1" in
 xdg-desktop-menu install /opt/cogfly/lib/cogfly-Cogfly.desktop
 install -Dm644 /opt/cogfly/lib/app/repo/cogfly.sources /etc/apt/sources.list.d/cogfly.sources
 install -Dm644 /opt/cogfly/lib/app/repo/repo.gpg /usr/share/keyrings/cogfly.gpg
+install -Dm644 /opt/cogfly/lib/Cogfly.png /usr/share/icons/hicolor/128x128/apps/cogfly.png
 apt-get update || true
     ;;
 

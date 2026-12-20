@@ -22,6 +22,7 @@ case "$1" in
     purge)
         rm -f /usr/share/keyrings/cogfly.gpg
         rm -f /etc/apt/sources.list.d/cogfly.sources
+        rm -f /usr/share/icons/hicolor/128x128/apps/cogfly.png
         apt-get update || true
     ;;
     remove|upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
