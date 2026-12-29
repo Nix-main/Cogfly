@@ -68,6 +68,8 @@ public class ModFetcher {
         try(Stream<Path> files = Files.list(plugins)) {
             files:
             for (Path path : files.toList()) {
+                if (Files.isHidden(path)) // .DS_Store my beloved
+                    continue;
                 if (Files.isDirectory(path)) {
                     Path manifest = path.resolve("manifest.json");
                     if (Files.exists(manifest)) {
@@ -117,6 +119,7 @@ public class ModFetcher {
         try (Stream<Path> paths = Files.list(plugins)) {
             paths
                     .filter(Files::isRegularFile)
+                    .filter(path -> !path.getFileName().toString().startsWith("."))
                     .filter(path -> path.getFileName().toString().endsWith(".dll")
                             || path.getFileName().toString().endsWith(".dll.old"))
                     .forEach(path -> {
