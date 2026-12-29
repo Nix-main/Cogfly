@@ -194,6 +194,7 @@ public class Cogfly {
             Cogfly.createdProfiles = true;
         }).whenComplete((_, _) -> {
             SwingUtilities.invokeLater(() -> {
+                FrameManager.getOrCreate().frame.setVisible(true);
                 ModPanelElement.redrawAll();
                 ProfilesScreenElement.queueRefresh();
                 if (FrameManager.getOrCreate().getCurrentPage() != null)
@@ -223,7 +224,7 @@ public class Cogfly {
         }
         UIManager.put("TextComponent.arc", 5);
         logger.info("Showing UI");
-        FrameManager.getOrCreate().frame.setVisible(true);
+        SwingUtilities.invokeLater(() -> FrameManager.getOrCreate().frame.setVisible(true));
     }
 
     public static void setExecutable(Path path) throws IOException {
